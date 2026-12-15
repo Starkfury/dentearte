@@ -1,0 +1,46 @@
+/* O atalho ocupa a última coluna da barra de atendimento no celular. */
+.mobile-actions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 48px;
+  gap: 8px;
+}
+.whatsapp-shortcut {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #079b52;
+  box-shadow: 0 3px 10px #172b4d24;
+}
+.whatsapp-shortcut img { width: 28px; }
+.whatsapp-shortcut:hover, .whatsapp-shortcut:focus-visible { background: #087c45; }
+.whatsapp-shortcut:focus-visible { outline: 3px solid #294fa8; outline-offset: 3px; }
+.no-scroll .mobile-actions { display: none; }
+
+/* Onde a barra fica oculta, manter apenas o ícone flutuante. */
+@media screen and (min-width: 651px), screen and (max-height: 480px) {
+  .mobile-actions {
+    display: block;
+    position: fixed;
+    inset: auto max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
+    z-index: 30;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .mobile-actions .button { display: none; }
+  .whatsapp-shortcut {
+    width: 56px;
+    height: 56px;
+    border: 2px solid white;
+    box-shadow: 0 4px 16px #172b4d38;
+  }
+  .whatsapp-shortcut img { width: 32px; }
+  .footer-bottom { padding-right: 72px; }
+}
+@media screen and (max-height: 480px) {
+  .mobile-actions { right: max(12px, env(safe-area-inset-right)); bottom: 12px; }
+  .whatsapp-shortcut { width: 48px; height: 48px; }
+}
