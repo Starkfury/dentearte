@@ -58,6 +58,47 @@ def add_whatsapp_shortcut(html: str) -> str:
     )
 
 
+def add_measurement(html: str) -> str:
+    notice = """
+<aside id="da-consent" aria-label="Preferências de medição" tabindex="-1" hidden>
+  <div class="wrap">
+    <p>Podemos usar cookies do Google Analytics para medir visitas e cliques no WhatsApp?
+    A escolha é opcional e não afeta o atendimento. <a href="/privacidade.html">Privacidade</a></p>
+    <div class="da-options">
+      <button type="button" id="da-reject">Recusar</button>
+      <button type="button" id="da-accept">Permitir</button>
+    </div>
+  </div>
+</aside>"""
+    privacy = """
+<p>Se você permitir, usamos o Google Analytics para contar visitas e cliques no WhatsApp.
+O Google pode processar identificadores de cookies e dados técnicos do dispositivo.
+Medimos o canal de entrada, o código da campanha e a posição do botão. O evento não inclui
+o conteúdo da mensagem, o telefone, a busca, o tratamento escolhido ou o endereço completo do link.
+Não usamos esses eventos para personalizar anúncios.</p>
+<p>Sua escolha e os cookies de medição têm validade de até 180 dias neste navegador.
+Após a permissão, os códigos de origem ficam na aba por até 30 minutos de inatividade.
+Para mudar sua escolha, use “Preferências de medição” no rodapé.
+Recusar não impede o contato com a clínica.
+<a class="text-link" href="https://policies.google.com/technologies/partner-sites?hl=pt-BR"
+target="_blank" rel="noopener noreferrer">Como o Google usa os dados</a>.</p>"""
+    html = html.replace(
+        "</head>",
+        '  <link rel="stylesheet" href="/assets/runtime/medicao.css">\n'
+        '  <script defer src="/assets/runtime/medicao.js"></script>\n</head>', 1
+    )
+    html = html.replace("</header>", "</header>" + notice, 1)
+    html = html.replace(
+        '<a id="privacy-open"',
+        '<button type="button" id="da-settings" aria-controls="da-consent" hidden>'
+        'Preferências de medição</button><a id="privacy-open"', 1
+    )
+    return html.replace(
+        "<p>Não há ferramentas de publicidade, análise de visitas, mapas incorporados ou reprodução automática de vídeos.",
+        privacy + "<p>Não há mapas incorporados ou reprodução automática de vídeos."
+    )
+
+
 def prepare_html(source: Path) -> str:
     html = source.read_text(encoding="utf-8")
     html = html.replace("https://www.dentearte.com/", BASE_URL).replace(
@@ -65,6 +106,7 @@ def prepare_html(source: Path) -> str:
     )
     html = re.sub(r'\s*<p class="review-note">[^<]*</p>', "", html)
     html = add_whatsapp_shortcut(html)
+    html = add_measurement(html)
     if source.name == "404.html":
         return html
 
