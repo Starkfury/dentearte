@@ -38,12 +38,33 @@ def dentist_json_ld() -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+def add_whatsapp_shortcut(html: str) -> str:
+    # Reuse the footer's number and greeting, including on the 404 page.
+    footer = html.partition('<footer class="footer">')[2]
+    link = re.search(r'href="(https://wa\.me/\d+(?:\?[^"]*)?)"', footer)
+    actions = re.search(r'<nav class="mobile-actions"[^>]*>.*?(?=</nav>)', html, re.S)
+    if not link or not actions:
+        raise ValueError("Missing WhatsApp link or contact navigation in the site export.")
+
+    shortcut = (
+        f'  <a class="whatsapp-shortcut" href="{link[1]}" target="_blank" rel="noopener noreferrer" '
+        'aria-label="Conversar com a DenteArte pelo WhatsApp (abre em nova aba)" '
+        'title="Conversar pelo WhatsApp">'
+        '<img src="/assets/runtime/whatsapp.svg" width="32" height="32" alt=""></a>\n'
+    )
+    html = html[:actions.end()] + shortcut + html[actions.end():]
+    return html.replace(
+        "</head>", '  <link rel="stylesheet" href="/assets/runtime/whatsapp.css">\n</head>', 1
+    )
+
+
 def prepare_html(source: Path) -> str:
     html = source.read_text(encoding="utf-8")
     html = html.replace("https://www.dentearte.com/", BASE_URL).replace(
         "Cerqueira César · São Paulo — SP", "Bela Vista · São Paulo — SP · CEP 01310-100"
     )
     html = re.sub(r'\s*<p class="review-note">[^<]*</p>', "", html)
+    html = add_whatsapp_shortcut(html)
     if source.name == "404.html":
         return html
 
