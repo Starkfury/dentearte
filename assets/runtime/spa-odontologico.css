@@ -1,0 +1,147 @@
+/* Spa Odontológico · complemento da folha de estilos da DenteArte */
+.spa-intro {
+  background: linear-gradient(108deg, #f6f9ff, #e9f0fb);
+  border-bottom: 1px solid var(--line);
+}
+.spa-cover, .spa-visit, .spa-location {
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+}
+.spa-cover {
+  grid-template-columns: 1fr 1.05fr;
+  padding-block: clamp(40px, 4.2vw, 68px);
+}
+.spa-copy, .spa-photo, .spa-steps { min-width: 0; }
+.spa-season, .spa-address, .spa-watch, .spa-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.spa-season {
+  color: var(--blue-dark);
+  font-size: .9rem;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.spa-season .icon, .spa-address .icon { width: 22px; height: 22px; }
+.spa-cover h1 {
+  font-size: clamp(3.1rem, 5.55vw, 5.5rem);
+  color: var(--navy);
+  line-height: 1.01;
+}
+.spa-cover h1 span { display: block; color: var(--blue); }
+.spa-lead {
+  margin: 26px 0 28px;
+  font-size: clamp(1.06rem, 1.33vw, 1.22rem);
+  max-width: 29em;
+  line-height: 1.65;
+  color: #364861;
+}
+.spa-address {
+  margin-top: 22px;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--navy);
+  vertical-align: top;
+}
+.spa-address .icon { color: var(--blue); }
+.spa-address:hover, .spa-watch:hover { text-decoration: underline; text-underline-offset: 4px; }
+.spa-whatsapp { font-size: 1rem; gap: 12px; }
+.spa-whatsapp img { width: 23px; height: 23px; flex-shrink: 0; }
+.spa-photo { position: relative; }
+.spa-photo > img {
+  width: 100%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+  object-position: 49% 46%;
+  border-radius: 28% 5px 25% 5px;
+  background: #d9e7f5;
+}
+.spa-watch {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  background: white;
+  border-radius: 32px;
+  padding: 9px 20px 9px 10px;
+  box-shadow: 0 4px 20px #12234b26;
+  font-size: .96rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--navy);
+}
+.spa-watch svg { width: 36px; height: 36px; color: var(--blue); flex-shrink: 0; }
+.spa-watch small { font-size: .875rem; color: var(--muted); font-weight: 400; }
+.spa-visit {
+  grid-template-columns: minmax(0,1.25fr) minmax(280px, .82fr);
+  gap: clamp(36px, 8vw, 130px);
+  padding: clamp(60px, 6vw, 96px) 4%;
+}
+.spa-visit h2, .spa-location h2 { color: var(--navy); line-height: 1.14; }
+.spa-steps .eyebrow, .spa-location .eyebrow { font-size: .875rem; margin-bottom: 12px; }
+.spa-steps ol { list-style: none; margin: 32px 0 22px; padding: 0; }
+.spa-steps li { display: flex; align-items: flex-start; gap: 20px; }
+.spa-steps li + li { margin-top: 24px; }
+.spa-steps .icon { margin-top: 2px; width: 29px; height: 29px; color: var(--blue); }
+.spa-steps h3 { color: var(--navy); font-size: 1.125rem; margin-bottom: 4px; }
+.spa-steps p { line-height: 1.7; }
+.spa-steps .text-link { margin-left: 49px; font-size: 1rem; }
+.spa-film { justify-self: center; width: min(100%, 342px); scroll-margin-top: 16px; }
+.spa-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #101625;
+  border-radius: 14px;
+  object-fit: contain;
+}
+.spa-film summary { padding: 16px 0; font-size: 1rem; font-weight: 600; }
+.spa-film summary span { font-size: 1.35rem; }
+.spa-film details p { padding-bottom: 16px; }
+.spa-place { background: var(--ice); border-block: 1px solid var(--line); }
+.spa-location { grid-template-columns: .85fr 1.15fr; padding: 56px 5%; }
+.spa-location img {
+  width: 100%;
+  height: clamp(285px, 27vw, 370px);
+  object-fit: cover;
+  object-position: center 50%;
+  border-radius: 5px 5px 23% 5px;
+}
+.spa-location p:not(.eyebrow) { margin: 18px 0; font-size: 1.06rem; }
+.spa-location .text-link { font-size: 1rem; }
+.spa-ready .closing-action > span { max-width: 285px; font-size: .9rem; }
+@media (max-width: 1000px) {
+  .spa-visit, .spa-location { padding-inline: 0; gap: 38px; }
+  .spa-cover { grid-template-columns: 1.05fr 1fr; }
+  .spa-photo > img { aspect-ratio: .8; }
+  .spa-watch { left: 14px; bottom: 16px; padding: 7px 16px 7px 8px; }
+}
+@media (max-width: 760px) {
+  .spa-cover, .spa-visit, .spa-location { grid-template-columns: 1fr; gap: 32px; }
+  .spa-cover { padding-block: 34px; }
+  .spa-cover h1 { font-size: clamp(2.6rem, 11.4vw, 4.3rem); }
+  .spa-season { letter-spacing: .055em; margin-bottom: 16px; font-size: .875rem; }
+  .spa-lead { margin: 19px 0 22px; font-size: 1.0625rem; }
+  .spa-photo > img { aspect-ratio: 1.3; border-radius: 25% 4px 22% 4px; }
+  .spa-address { margin-top: 17px; font-size: .92rem; }
+  .spa-watch { font-size: .9rem; gap: 8px; bottom: 12px; left: 12px; }
+  .spa-watch svg { width: 30px; height: 30px; }
+  .spa-visit, .spa-location { padding-block: 48px; }
+  .spa-film { max-width: min(100%, 45svh); }
+  .spa-steps li { gap: 14px; }
+  .spa-steps .icon { width: 25px; height: 25px; }
+  .spa-steps .text-link { margin-left: 39px; }
+  .spa-location img { order: 1; height: 275px; }
+}
+@media (max-width: 460px) {
+  .spa-whatsapp { width: 100%; padding-inline: 10px; font-size: .975rem; gap: 8px; }
+  .spa-whatsapp img { width: 21px; height: 21px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .spa-film { width: min(100%, 245px); }
+}
