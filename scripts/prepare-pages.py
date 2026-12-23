@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree
+import base64
 import json
 import re
 import shutil
@@ -145,6 +146,12 @@ def prepare_pages() -> None:
 
     OUTPUT.mkdir()
     shutil.copytree(ASSETS, OUTPUT / "assets" / "runtime")
+    # A fonte do vídeo do Spa fica em texto. O site serve apenas o MP4.
+    video_source = ROOT / "media" / "spa-odontologico.mp4.b64"
+    video_target = OUTPUT / "assets" / "runtime" / "spa-odontologico.mp4"
+    video_data = b"".join(video_source.read_bytes().splitlines())
+    video_target.write_bytes(base64.b64decode(video_data, validate=True))
+
     pages = sorted(ROOT.glob("*.html"))
     for source in pages:
         (OUTPUT / source.name).write_text(prepare_html(source), encoding="utf-8")
